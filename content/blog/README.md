@@ -1,0 +1,3 @@
+# Publishing in the Engineering Journal
+
+Add metadata to the typed `posts` registry in index.ts: unique slug, title, description, category, tags, publication date, estimated reading minutes and kind. For regular posts use kind: 'article' and body: [{heading, text: [paragraphs]}]. The index, category filter, search, article route, metadata, related links and sitemap use the registry automatically. For richer interactive posts, create a client component and register a renderer in app/blog/[slug]/page.tsx. Keep source references and clearly label illustrative designs vs completed projects. Review and deploy through GitHub/Vercel. No CMS is needed at this stage; MDX or a CMS can be added later without replacing the journal shell.
