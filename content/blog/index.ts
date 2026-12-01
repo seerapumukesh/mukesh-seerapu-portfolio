@@ -1,0 +1,4 @@
+export type BlogPost={slug:string;title:string;description:string;category:string;tags:string[];date:string;readingMinutes:number;kind:'architecture'|'article';body?:{heading:string;text:string[]}[]};
+export const posts:BlogPost[]=[{slug:'four-data-architectures',title:'One Business Problem, Four Data Architectures',description:'Compare Talend, Azure + Snowflake, Databricks and AWS through one financial-services workload. Explore architecture, orchestration, reliability and the decisions that shape a production platform.',category:'Data Architecture',tags:['Talend','Azure','Snowflake','dbt','Databricks','AWS','Streaming'],date:'2026-12-01',readingMinutes:18,kind:'architecture'}];
+export const getPost=(slug:string)=>posts.find(p=>p.slug===slug);
+export const dateLabel=(date:string)=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'));
