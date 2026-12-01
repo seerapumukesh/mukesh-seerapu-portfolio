@@ -1,4 +1,6 @@
 'use client';
+
+import BlogIndex from '../components/blog/BlogIndex';
 import {useEffect,useRef,useState} from 'react';
 type Category='All'|'Platforms'|'Engineering'|'Research';
 type Entry={id:string;title:string;eyebrow:string;period:string;category:Exclude<Category,'All'>;summary:string;tools:string[];art:string;symbol:string;large?:boolean};
@@ -91,7 +93,7 @@ return <div className="site">
 <div className="company-projects">{company.projects.map((project,i)=><article key={project.name} className="company-project"><div className="company-project-top"><span>WORK</span><span>{project.type}</span></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tools">{project.tools.map(t=><span key={t}>{t}</span>)}</div></article>)}</div>
 <p className="experience-note">These are high-level summaries of professional work. Client-confidential details and unsupported performance metrics are intentionally omitted.</p></div>)}
 </section>}
-{section==='Blog'&&<div className="story"><p className="story-label">BLOG & RESEARCH</p><h1>Notes on data <em>& AI.</em></h1><p className="story-lead">Writing in progress: ideas at the intersection of data systems and artificial intelligence.</p><div className="lab-visual"><div className="lab-orbit">✳<div className="lab-small small-1">AI</div><div className="lab-small small-2">SQL</div><div className="lab-small small-3">ML</div></div><div><span>RESEARCH NOTE</span><h2>From engineered data to useful intelligence.</h2><p>Exploring practical machine learning, LLMs, and the architecture that makes AI systems robust.</p></div></div></div>}
+{section==='Blog'&&<BlogIndex/>}
 {section==='Contact'&&<div className="story contact-story"><p className="story-label">GET IN TOUCH</p><h1>Let's <em>connect.</em></h1><p className="story-lead">For data engineering roles, architecture conversations, and interesting collaborations, connect with me.</p><a className="contact-link" href="https://github.com/seerapumukesh" target="_blank" rel="noreferrer">EXPLORE MY GITHUB <span>↗</span></a><p className="contact-note">Additional contact options and verified resume access will be added once configured.</p></div>}
 </main>
 <footer className="footer"><span>© 2026 MUKESH SEERAPU / INDEPENDENT PORTFOLIO</span><span className="footer-center">CRAFTED WITH INTENTION <span>✳</span></span><span>DES MOINES AREA <b>{time}</b> CST/CDT</span></footer>
