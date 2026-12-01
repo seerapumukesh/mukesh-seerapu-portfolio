@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function JournalShell({children}:{children:React.ReactNode}){return <div className="journal-shell"><header className="journal-header"><Link className="journal-brand" href="/"><span className="journal-monogram">ms<span>•</span></span><span>MUKESH<br/>SEERAPU</span></Link><nav aria-label="Journal navigation"><Link href="/">Portfolio ↗</Link><Link href="/blog">All articles</Link></nav></header>{children}<footer className="journal-footer"><span>© 2026 Mukesh Seerapu</span><Link href="/blog">Engineering Journal ↗</Link></footer></div>}
